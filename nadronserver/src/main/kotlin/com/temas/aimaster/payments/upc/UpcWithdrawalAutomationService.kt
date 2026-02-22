@@ -9,6 +9,7 @@ class UpcWithdrawalAutomationService(
         merchantAccountNumber: String,
         merchantName: String,
         merchantIban: String,
+        recipientIban: String? = null,
         recipientName: String? = null,
         currencyCode: String = "980",
         surchargeMinor: Long = 0L,
@@ -21,6 +22,7 @@ class UpcWithdrawalAutomationService(
             senderAccountNumber = merchantAccountNumber,
             senderName = merchantName,
             senderIban = merchantIban,
+            recipientIban = recipientIban,
             recipientName = recipientName,
             currencyCode = currencyCode,
             surchargeMinor = surchargeMinor

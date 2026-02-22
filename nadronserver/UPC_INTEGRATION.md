@@ -1,7 +1,8 @@
 # UPC AccountToCard integration
 
 This module now includes a UPC provider integration for automating withdrawals
-from a merchant account to a recipient card while sending merchant IBAN data.
+from a merchant account to a recipient card, with support for merchant and
+recipient IBAN fields in the XML payload.
 
 ## Endpoints
 
@@ -28,6 +29,7 @@ val service = UpcWithdrawalAutomationService(provider)
 val response = service.withdrawFromMerchantAccount(
     amountMinor = 10000, // minor units, e.g. kopiykas
     recipientCardNumber = "5167800000008133",
+    recipientIban = "UA463805260000002650600335868", // optional
     merchantAccountNumber = "26385001215533",
     merchantName = "Merchant Legal Name",
     merchantIban = "UA593805260000026203205509917"

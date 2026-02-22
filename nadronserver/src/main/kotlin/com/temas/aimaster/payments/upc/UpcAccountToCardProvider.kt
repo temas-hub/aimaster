@@ -87,6 +87,7 @@ data class UpcWithdrawalRequest(
     val senderAccountNumber: String,
     val senderName: String,
     val senderIban: String? = null,
+    val recipientIban: String? = null,
     val recipientName: String? = null,
     val currencyCode: String = "980",
     val surchargeMinor: Long = 0L
@@ -107,6 +108,13 @@ data class UpcWithdrawalRequest(
         if (normalizedIban != null) {
             require(normalizedIban.matches(Regex("^[A-Z0-9]{15,34}$"))) {
                 "senderIban must be a valid IBAN format"
+            }
+        }
+
+        val normalizedRecipientIban = normalizeIban(recipientIban)
+        if (normalizedRecipientIban != null) {
+            require(normalizedRecipientIban.matches(Regex("^[A-Z0-9]{15,34}$"))) {
+                "recipientIban must be a valid IBAN format"
             }
         }
     }
@@ -189,6 +197,7 @@ class UpcAccountToCardProvider(
 internal object UpcXmlCodec {
     fun buildTransactionRequest(config: UpcProviderConfig, request: UpcWithdrawalRequest): String {
         val senderIban = normalizeIban(request.senderIban)
+        val recipientIban = normalizeIban(request.recipientIban)
         val recipientName = request.recipientName?.trim()
 
         val builder = StringBuilder(512)
@@ -221,6 +230,11 @@ internal object UpcXmlCodec {
             builder.append("    <PaymentInfo>\n")
             appendTag(builder, 3, "Name", recipientName)
             builder.append("    </PaymentInfo>\n")
+        }
+        if (recipientIban != null) {
+            builder.append("    <AdditionalData>\n")
+            appendTag(builder, 3, "AccountNumber", recipientIban)
+            builder.append("    </AdditionalData>\n")
         }
         builder.append("  </Payment>\n")
         builder.append("</TransactionRequest>")

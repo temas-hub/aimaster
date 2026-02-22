@@ -22,6 +22,7 @@ class UpcXmlCodecTest {
             senderAccountNumber = "26385001215533",
             senderName = "NATALIIA POPOVA",
             senderIban = "UA593805260000026203205509917",
+            recipientIban = "UA463805260000002650600335868",
             recipientName = "ROMAN LYSAK"
         )
 
@@ -37,6 +38,7 @@ class UpcXmlCodecTest {
         assertTrue(xml.contains("<SenderAccountNumber>26385001215533</SenderAccountNumber>"))
         assertTrue(xml.contains("<Name>NATALIIA POPOVA</Name>"))
         assertTrue(xml.contains("<AccountNumber>UA593805260000026203205509917</AccountNumber>"))
+        assertTrue(xml.contains("<AccountNumber>UA463805260000002650600335868</AccountNumber>"))
     }
 
     @Test
